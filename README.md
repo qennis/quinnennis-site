@@ -7,7 +7,7 @@ crossposts), plus a Projects page of interactive microsites.
 ## Build and preview
 
     python3 build.py              # fetch Substack, write dist/
-    python3 build.py --offline    # rebuild from .cache/ without fetching
+    python3 build.py --offline    # rebuild from data/substack/ without fetching
     python3 serve.py              # preview at http://127.0.0.1:8765/
 
 Standard-library Python 3.9+ only; nothing to install.
@@ -42,8 +42,15 @@ Use `"url"` instead of `"source"` to link to a project hosted elsewhere.
 
 ## Deploying
 
-`.github/workflows/build.yml` builds on every push and daily at 11:17 UTC, then publishes
-`dist/` to GitHub Pages. For Cloudflare Pages instead: build command `python3 build.py`,
+Live at https://quinnennis.com via GitHub Pages (repo qennis/quinnennis-site, DNS at Name.com:
+four A records to 185.199.108–111.153 and `www` CNAME to qennis.github.io).
+
+Substack returns 403 to GitHub's servers, so the Substack responses are committed in
+`data/substack/`. `refresh.sh` runs daily on the Mac (launchd job
+`com.quinnennis.site-refresh`, 7:05 am): it fetches Substack, commits the snapshot if
+anything changed, and pushes. Each push triggers `.github/workflows/build.yml`, which builds
+from the snapshot and publishes `dist/`; it also runs daily on its own. The build refuses
+to publish if it finds no posts. For Cloudflare Pages instead: build command `python3 build.py`,
 output directory `dist`, plus a daily deploy hook. Design: colours and fonts follow the
 Bouncing Board theme (background #e3d8d1, accent #316281, Lora + Spectral); edit
 `static/style.css`. Text for the intro and About page is in `config.json`.

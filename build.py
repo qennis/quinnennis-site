@@ -2,7 +2,7 @@
 """Build quinnennis.com as plain static HTML.
 
     python3 build.py            # fetch Substack, write ./dist
-    python3 build.py --offline  # reuse .cache/ from the last fetch
+    python3 build.py --offline  # reuse data/substack/ from the last fetch
 
 Standard library only, so it runs anywhere (locally, GitHub Actions, Cloudflare Pages).
 
@@ -31,7 +31,10 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = json.loads((ROOT / "config.json").read_text())
 SUBSTACK = CONFIG["substack_url"].rstrip("/")
 DIST = ROOT / "dist"
-CACHE = ROOT / ".cache"
+# Every Substack response is saved here and committed: Substack refuses requests from
+# GitHub's servers (403), so CI builds from this snapshot, which the daily job on the
+# Mac (refresh.sh) keeps current.
+CACHE = ROOT / "data" / "substack"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 OFFLINE = False
 BUILD_ID = dt.datetime.now().strftime("%Y%m%d%H%M%S")  # cache-busts style.css
@@ -53,9 +56,12 @@ def fetch_json(url, cache_name):
             path.write_text(json.dumps(data))
             return data
         except urllib.error.HTTPError as e:
-            if e.code in (404, 403, 400):
+            if e.code in (404, 400):
                 print(f"  ! {e.code} {url}", file=sys.stderr)
                 return None
+            if e.code in (403, 429):  # blocked (e.g. from CI): use the committed snapshot
+                print(f"  ! {e.code} {url}" + (" (using snapshot)" if path.exists() else ""), file=sys.stderr)
+                return json.loads(path.read_text()) if path.exists() else None
             time.sleep(2 * (attempt + 1))
         except Exception as e:  # network blips, 429s, 5xx
             print(f"  ! retry {url}: {e}", file=sys.stderr)
@@ -529,11 +535,13 @@ def write(rel, text):
 def main():
     global OFFLINE
     ap = argparse.ArgumentParser()
-    ap.add_argument("--offline", action="store_true", help="use .cache/ instead of fetching")
+    ap.add_argument("--offline", action="store_true", help="use data/substack/ instead of fetching")
     OFFLINE = ap.parse_args().offline
 
     print("fetching posts…")
     posts = build_posts()
+    if not posts:  # never publish an empty site
+        sys.exit("no posts found (Substack unreachable and no snapshot); not building")
     projects = json.loads((ROOT / "projects.json").read_text())
 
     if DIST.exists():
