@@ -1,0 +1,1 @@
+{"atlases": {"a": {"lmax": 3.3069226264953615, "file": "masks_lm_a.webp"}, "b": {"lmax": 1.181374430656433, "file": "masks_lm_b.webp"}, "c": {"lmax": 1.2096137166023255, "file": "masks_lm_c.webp"}, "d": {"lmax": 1.3203294515609743, "file": "masks_lm_d.webp"}, "room": {"lmax": 0.8208951652050019, "file": "masks_lm_room.webp"}}, "probe": true}

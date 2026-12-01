@@ -1,0 +1,49 @@
+# quinnennis.com
+
+Static personal site for Quinn Ennis: writing mirrored from the
+[Bouncing Board](https://bouncingboard.substack.com) Substack (including ChinaTalk and other
+crossposts), plus a Projects page of interactive microsites.
+
+## Build and preview
+
+    python3 build.py              # fetch Substack, write dist/
+    python3 build.py --offline    # rebuild from .cache/ without fetching
+    python3 serve.py              # preview at http://127.0.0.1:8765/
+
+Standard-library Python 3.9+ only; nothing to install.
+
+## How posts are found
+
+Substack's RSS feed leaves out crossposts, so `build.py` merges three APIs by post id:
+`/api/v1/archive` and `/api/v1/posts` (both cursor-paginated) and `/api/v1/homepage_data`.
+Posts whose `type` is `restack` are crossposts: their original publication's
+`/api/v1/posts/<slug>` gives the canonical URL, bylines, subtitle, cover and, when free,
+the full text. Crosspost pages set `rel=canonical` to the original and link to it at the
+top and bottom. Paywalled posts get their excerpt plus a link (none are paywalled today).
+
+Substack chrome (subscribe widgets, image-expand buttons) is stripped; tweets become
+quote cards, YouTube embeds are kept, and Substack-hosted videos become a link to the original.
+
+## Adding a project
+
+Add an entry to `projects.json`:
+
+    {
+      "slug": "my-project",               // served at /my-project/
+      "title": "…", "description": "…", "date": "2027", "tags": ["…"],
+      "image": "/my-project-thumb.jpg",   // put the file in static/
+      "source": "microsites/my-project"   // a folder with an index.html, copied as-is
+    }
+
+Use `"url"` instead of `"source"` to link to a project hosted elsewhere.
+
+`microsites/sand-to-server/` is the static export of the Sand to Server artifact
+(claude.ai → artifact menu → Export → ZIP). Re-export and replace the folder to update it.
+
+## Deploying
+
+`.github/workflows/build.yml` builds on every push and daily at 11:17 UTC, then publishes
+`dist/` to GitHub Pages. For Cloudflare Pages instead: build command `python3 build.py`,
+output directory `dist`, plus a daily deploy hook. Design: colours and fonts follow the
+Bouncing Board theme (background #e3d8d1, accent #316281, Lora + Spectral); edit
+`static/style.css`. Text for the intro and About page is in `config.json`.

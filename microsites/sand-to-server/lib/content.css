@@ -1,0 +1,85 @@
+
+
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#110e1b);--ink:light-dark(#18151f,#ebe8f3);--mut:light-dark(#5b5667,#a59fb6);
+--line:light-dark(#e2dfe9,#2b2640);--panel:light-dark(#f5f3f9,#191527);--band:light-dark(#241d3d,#0a0814);
+--cu:light-dark(#a9481a,#ee8a50);--cuf:light-dark(#fbeee6,#2a1a12);--y:#ffd84d;--yk:#2a2200;
+--si:light-dark(#bdb6d2,#564e74);--ox:light-dark(#cfe5f6,#2b4c63);--nit:light-dark(#c7e4c8,#2e5637);--poly:light-dark(#9aa0ab,#6b717e);
+--metal:light-dark(#d98a55,#b65b28);--res:light-dark(#ffd84d,#b7921f);--hk:light-dark(#f3b0c9,#86405b);--nd:light-dark(#a8cbff,#3a5b98);
+--pd:light-dark(#ffb9a8,#94493a);--w:light-dark(#a3a3b2,#6a6a7a);--lk:light-dark(#ebe5f8,#373050);--uv:light-dark(#8e5cf0,#b693ff);
+--teal:light-dark(#0f7d78,#4cc7c0);--blue:light-dark(#2f5fd0,#7fa2ff)}
+#more .hero svg.d{min-width:var(--mw,520px);max-height:min(460px,60vh);width:100%}
+#more .body h3{font-size:21px;margin:30px 0 8px;line-height:1.25}
+#more .body h4{font-size:17px;margin:22px 0 6px}
+#more .body p{margin:0 0 14px;text-wrap:pretty}
+#more .body ul,.body ol{padding-left:1.25em;margin:0 0 14px}
+#more .eq{font-family:"IBM Plex Serif",Georgia,serif;font-size:18px;background:var(--panel);border-radius:10px;padding:12px 16px;margin:6px 0 16px;overflow-x:auto;white-space:nowrap}
+#more .eq small{font-family:"IBM Plex Sans",sans-serif;font-size:13px;color:var(--mut);display:block;white-space:normal;margin-top:4px}
+#more .note{border-left:3px solid var(--cu);background:var(--cuf);padding:10px 14px;border-radius:0 10px 10px 0;margin:0 0 16px;font-size:15.5px}
+#more .fig{position:relative;min-height:300px;margin:8px 0 6px}
+#more .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+#more figure{margin:14px 0 22px}
+#more figure .fx{overflow-x:auto;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
+#more figure svg.d{display:block;width:100%;height:auto;min-width:var(--mw,480px)}
+#more figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+#more svg.d{color:var(--ink)}
+#more svg.d text{fill:var(--ink);font:14px "IBM Plex Sans",sans-serif}
+#more svg.d text.s{font-size:12px;fill:var(--mut)}
+#more svg.d text.b{font-weight:600}
+#more svg.d text.mth{font-family:"IBM Plex Serif",serif;font-style:italic}
+#more svg.d .k{stroke:var(--ink);fill:none;stroke-width:1.5}
+#more svg.d .kd{stroke:var(--mut);fill:none;stroke-width:1.2;stroke-dasharray:4 4}
+#more svg.d .ar{stroke:var(--ink);fill:none;stroke-width:1.6;marker-end:url(#ah)}
+#more svg.d .si{fill:var(--si)}
+#more svg.d .ox{fill:var(--ox)}
+#more svg.d .nit{fill:var(--nit)}
+#more svg.d .poly{fill:var(--poly)}
+#more svg.d .metal{fill:var(--metal)}
+#more svg.d .res{fill:var(--res)}
+#more svg.d .hk{fill:var(--hk)}
+#more svg.d .nd{fill:var(--nd)}
+#more svg.d .pd{fill:var(--pd)}
+#more svg.d .w{fill:var(--w)}
+#more svg.d .lk{fill:var(--lk)}
+#more svg.d .pan{fill:var(--panel)}
+#more svg.d .bg{fill:var(--bg)}
+#more svg.d .uvs{stroke:var(--uv);fill:none;stroke-width:2}
+#more svg.d .uvf{fill:var(--uv);opacity:.25}
+#more svg.d .cus{stroke:var(--cu);fill:none;stroke-width:2}
+#more svg.d .cuf{fill:var(--cu)}
+#more svg.d .tl{stroke:var(--teal);fill:none;stroke-width:2}
+#more svg.d .tlf{fill:var(--teal)}
+#more svg.d .bls{stroke:var(--blue);fill:none;stroke-width:2}
+#more svg.d .ys{stroke:#d9a400;fill:none;stroke-width:2}
+#more svg.d .ln{stroke:var(--line);fill:none}
+#more .wid{border:1px solid var(--line);border-radius:12px;padding:14px 16px 10px;margin:16px 0 22px;background:var(--bg)}
+#more .wid h5{margin:0 0 2px;font-size:15px}
+#more .wid>p{margin:0 0 8px;font-size:14px;color:var(--mut)}
+#more .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:6px 18px;margin:6px 0}
+#more .ctl label{font-size:13.5px;display:flex;flex-direction:column;gap:2px}
+#more .ctl label span{display:flex;justify-content:space-between;gap:8px}
+#more .ctl label output{font-weight:600;white-space:nowrap}
+#more input[type=range]{width:100%;accent-color:var(--cu);min-height:32px}
+#more .res{font-size:clamp(20px,3vw,28px);font-weight:700;margin:6px 0 2px}
+#more .res small{font-size:14px;font-weight:400;color:var(--mut)}
+#more .leg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:4px}
+#more .leg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:5px;border-radius:2px}
+#more svg .ax{stroke:var(--mut);stroke-width:1}
+#more svg .gr{stroke:var(--line);stroke-width:1}
+#more svg .tk{fill:var(--mut);font:12px "IBM Plex Sans",sans-serif}
+#more svg .al{fill:var(--ink);font:13px "IBM Plex Sans",sans-serif}
+#more .c1{stroke:var(--cu)}
+#more .c2{stroke:var(--uv)}
+#more .c3{stroke:var(--teal)}
+#more .c4{stroke:var(--blue)}
+#more .c5{stroke:#d9a400}
+#more .b1{background:var(--cu)}
+#more .b2{background:var(--uv)}
+#more .b3{background:var(--teal)}
+#more .b4{background:var(--blue)}
+#more .b5{background:#d9a400}
+#more .kids button,.pn button,.ilink{border:0;background:none;padding:0;color:var(--cu);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+#more .scroll{overflow-x:auto}
+#more table{border-collapse:collapse;font-size:14.5px;margin:4px 0 16px;width:100%}
+#more th,td{border-bottom:1px solid var(--line);padding:6px 10px 6px 0;text-align:left;vertical-align:top}
+#more body.pol article .body,body.pol article .lv,body.pol article .more2,body.pol article .kids,body.pol article .pn,body.pol article .wids{display:none}

@@ -1,0 +1,11 @@
+[
+  {
+    "slug": "sand-to-server",
+    "title": "Sand to Server",
+    "description": "The AI chip supply chain as one walkable 3D diorama: 128 stages from quartz sand to the data center, with 38 chokepoints, who controls them, and every claim sourced.",
+    "date": "2026",
+    "tags": ["Semiconductors", "Supply chains", "Export controls", "Interactive"],
+    "image": "/sand-to-server-thumb.jpg",
+    "source": "microsites/sand-to-server"
+  }
+]
