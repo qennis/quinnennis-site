@@ -412,16 +412,40 @@ def project_hero(pr):
 </section>"""
 
 
+def latest_hero(post):
+    """The newest post, shown large under the name and blurb."""
+    href = f"/posts/{post['slug']}/"
+    cover = f'<a class="shot" href="{href}"><img src="{E(img(post["cover"], 1456))}" alt=""></a>' if post["cover"] else ""
+    pub = "" if post["kind"] == "native" else f'<span class="pub">{E(post["publication"])}</span>'
+    star = '<span class="star" title="Featured">★</span> ' if post.get("featured") else ""
+    return f"""<section class="latest">
+  <h2 class="section">Most recent</h2>
+  <div class="latest-grid">
+  {cover}
+  <div>
+  <p class="meta"><time datetime="{post['date']}">{fmt_date(post['date'])}</time>{pub}</p>
+  <h3>{star}<a href="{href}">{E(post['title'])}</a></h3>
+  {f'<p class="dek">{E(post["subtitle"])}</p>' if post['subtitle'] else ''}
+  {f'<p class="excerpt">{E(post["excerpt"][:320])}{"…" if len(post["excerpt"]) > 320 else ""}</p>' if post['excerpt'] and post['excerpt'] != post['subtitle'] else ''}
+  <p><a class="btn" href="{href}">Read →</a></p>
+  </div>
+  </div>
+</section>"""
+
+
 def render_home(posts, projects=()):
-    heroes = "".join(project_hero(pr) for pr in projects if pr.get("home_hero"))
-    intro = heroes + f"""<section class="intro">
+    """Name and blurb, then the most recent post, subscribe box, and the rest of the writing.
+    A project with "home_hero": true is shown after the latest post (none are, by default)."""
+    intro = f"""<section class="intro">
   <h1>{E(CONFIG['name'])}</h1>
   <p class="lede">{CONFIG['intro_html']}</p>
 </section>"""
-    body = intro + subscribe_box() + f"""
+    latest, rest = (posts[0], posts[1:]) if posts else (None, [])
+    heroes = "".join(project_hero(pr) for pr in projects if pr.get("home_hero"))
+    body = intro + (latest_hero(latest) if latest else "") + heroes + subscribe_box() + f"""
 <section class="posts">
-  <h2 class="section">All writing <span class="count">{len(posts)}</span></h2>
-  {''.join(post_card(p) for p in posts)}
+  <h2 class="section">More writing <span class="count">{len(rest)}</span></h2>
+  {''.join(post_card(p) for p in rest)}
 </section>"""
     return page(CONFIG["name"], body, active="writing", canonical=CONFIG["site_url"] + "/")
 

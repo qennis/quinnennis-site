@@ -12,7 +12,7 @@
     ],
     "image": "/sand-to-server-thumb.jpg",
     "source": "microsites/sand-to-server",
-    "home_hero": true,
+    "home_hero": false,
     "hero_image": "/sand-to-server-hero.jpg"
   }
 ]

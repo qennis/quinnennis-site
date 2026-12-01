@@ -51,5 +51,6 @@ Bouncing Board theme (background #e3d8d1, accent #316281, Lora + Spectral); edit
 ## Featured posts and the home page
 
 Posts tagged **Featured** on Bouncing Board (tag name set by `featured_tag` in `config.json`)
-get a ★ on the home page and their own page. A project with `"home_hero": true` in
-`projects.json` opens the home page as a large preview (`hero_image`).
+get a ★ on the home page and their own page. The home page opens with the name and blurb,
+then the most recent post shown large, then the rest. A project with `"home_hero": true`
+in `projects.json` also gets a large preview there (`hero_image`); none do by default.

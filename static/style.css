@@ -143,3 +143,14 @@ button, .btn { font: 600 .85rem/1 var(--sans); padding: .7rem 1rem; border: 1px 
 .hero-project .more { margin-left: 1rem; font: .85rem var(--sans); color: #ece6dc; }
 .hero-project + .intro { padding-top: 2.5rem; }
 .about .links { list-style: none; padding: 0; display: flex; gap: 1.5rem; font: .95rem var(--sans); }
+
+/* most recent post, under the name and blurb */
+.latest { margin-top: 1rem; }
+.latest-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 1.75rem; align-items: start; margin-top: 1.5rem; }
+.latest .shot img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 4px; }
+@media (max-width: 700px) { .latest-grid { grid-template-columns: 1fr; gap: 1rem; } }
+.latest h3 { font: 600 clamp(1.7rem, 3.5vw, 2.2rem)/1.15 var(--head); margin: .2rem 0 .5rem; }
+.latest h3 a { text-decoration: none; }
+.latest .dek { font-size: 1.2rem; margin-bottom: .75rem; }
+.latest .excerpt { max-width: var(--measure); margin: 0 0 1.1rem; }
+.intro + .latest .section { margin-top: 1.5rem; }
