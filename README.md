@@ -47,3 +47,9 @@ Use `"url"` instead of `"source"` to link to a project hosted elsewhere.
 output directory `dist`, plus a daily deploy hook. Design: colours and fonts follow the
 Bouncing Board theme (background #e3d8d1, accent #316281, Lora + Spectral); edit
 `static/style.css`. Text for the intro and About page is in `config.json`.
+
+## Featured posts and the home page
+
+Posts tagged **Featured** on Bouncing Board (tag name set by `featured_tag` in `config.json`)
+get a ★ on the home page and their own page. A project with `"home_hero": true` in
+`projects.json` opens the home page as a large preview (`hero_image`).

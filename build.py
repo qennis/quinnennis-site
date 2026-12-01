@@ -223,9 +223,42 @@ def clean_html(s, original_url="", publication=""):
 
 # ---------------------------------------------------------------- model
 
+def featured_ids(archive):
+    """Ids of posts carrying the publication's "Featured" tag (config: featured_tag).
+    Restacks carry their original's tags in the API, so the tag's own archive is queried."""
+    name = CONFIG.get("featured_tag", "Featured").lower()
+    tag_ids = {t["id"] for p in archive for t in (p.get("postTags") or [])
+               if p.get("type") != "restack" and (t.get("name") or "").lower() == name}
+    home = fetch_json(f"{SUBSTACK}/api/v1/homepage_data", "homepage_data") or {}
+    blocks = (home.get("contentBlockData") or {})
+    for tid, posts in (blocks.get("postsByTagId") or {}).items():
+        if any(t["id"] == tid and (t.get("name") or "").lower() == name
+               for p in archive for t in (p.get("postTags") or [])):
+            tag_ids.add(tid)
+    ids = set()
+    for tid in tag_ids:
+        cursor, page = None, 0
+        while page < 50:
+            q = {"sort": "new", "limit": "12", "post_tag_id": tid}
+            if cursor:
+                q["cursor"] = cursor
+            d = fetch_json(f"{SUBSTACK}/api/v1/archive?{urllib.parse.urlencode(q)}", f"featured_{tid}_{page}")
+            if not d:
+                break
+            ids |= {p["id"] for p in d.get("posts", [])}
+            cursor, page = d.get("nextCursor"), page + 1
+            if not cursor:
+                break
+        for p in (blocks.get("postsByTagId") or {}).get(tid, []):
+            ids.add(p["id"])
+    return ids
+
+
 def build_posts():
     posts = []
-    for p in list_archive():
+    archive = list_archive()
+    featured = featured_ids(archive)
+    for p in archive:
         is_restack = p.get("type") == "restack" or (p.get("restacked_post_id") is not None)
         if is_restack:
             base = original_base(p)
@@ -246,6 +279,7 @@ def build_posts():
                         bb_url=full.get("canonical_url") or f"{SUBSTACK}/p/{p['slug']}",
                         src=src, body=body, slug=p["slug"])
         s = post.pop("src")
+        post["featured"] = p["id"] in featured
         post.update(
             title=s.get("title") or p.get("title"),
             subtitle=s.get("subtitle") or p.get("subtitle") or "",
@@ -345,7 +379,7 @@ def post_card(post):
   <a class="cover" href="/posts/{post['slug']}/" tabindex="-1" aria-hidden="true">{cover}</a>
   <div>
     <p class="meta"><time datetime="{post['date']}">{fmt_date(post['date'])}</time>{label}{withs}</p>
-    <h3><a href="/posts/{post['slug']}/">{E(post['title'])}</a></h3>
+    <h3>{'<span class="star" title="Featured">★</span> ' if post.get('featured') else ''}<a href="/posts/{post['slug']}/">{E(post['title'])}</a></h3>
     {f'<p class="dek">{E(post["subtitle"])}</p>' if post['subtitle'] else ''}
   </div>
 </article>"""
@@ -364,8 +398,23 @@ def subscribe_box():
 </section>"""
 
 
-def render_home(posts):
-    intro = f"""<section class="intro">
+def project_hero(pr):
+    href = pr.get("url") or f"/{pr['slug']}/"
+    img_src = pr.get("hero_image") or pr.get("image")
+    return f"""<section class="hero-project">
+  <a class="shot" href="{E(href)}"><img src="{E(img_src)}" alt="{E(pr['title'])}: preview"></a>
+  <div class="cap">
+    <p class="kicker">Interactive · {E(pr.get('date', ''))}</p>
+    <h2><a href="{E(href)}">{E(pr['title'])}</a></h2>
+    <p>{E(pr['description'])}</p>
+    <p><a class="btn" href="{E(href)}">Explore {E(pr['title'])} →</a> <a class="more" href="/projects/">All projects</a></p>
+  </div>
+</section>"""
+
+
+def render_home(posts, projects=()):
+    heroes = "".join(project_hero(pr) for pr in projects if pr.get("home_hero"))
+    intro = heroes + f"""<section class="intro">
   <h1>{E(CONFIG['name'])}</h1>
   <p class="lede">{CONFIG['intro_html']}</p>
 </section>"""
@@ -397,8 +446,8 @@ def render_post(post):
     mins = f" · {max(1, round((post['wordcount'] or 0) / 230))} min read" if post["wordcount"] else ""
     body = f"""<article class="post">
 <header>
-  <p class="meta"><time datetime="{post['date']}">{fmt_date(post['date'])}</time>{'' if native else f' · <span class="pub">{E(post["publication"])}</span>'}{mins}</p>
-  <h1>{E(post['title'])}</h1>
+  <p class="meta"><time datetime="{post['date']}">{fmt_date(post['date'])}</time>{'' if native else f' · <span class="pub">{E(post["publication"])}</span>'}{mins}{' · Featured' if post.get('featured') else ''}</p>
+  <h1>{'<span class="star" title="Featured">★</span> ' if post.get('featured') else ''}{E(post['title'])}</h1>
   {f'<p class="dek">{E(post["subtitle"])}</p>' if post['subtitle'] else ''}
   <p class="byline">By {byline_html(post)}</p>
 </header>
@@ -467,7 +516,7 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(ROOT / "static", DIST)
 
-    write("index.html", render_home(posts))
+    write("index.html", render_home(posts, projects))
     for post in posts:
         write(f"posts/{post['slug']}/index.html", render_post(post))
     write("projects/index.html", render_projects(projects))
@@ -487,11 +536,12 @@ def main():
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{CONFIG['site_url']}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     (DIST / "posts.json").write_text(json.dumps(
-        [{k: p[k] for k in ("slug", "kind", "publication", "title", "date", "original_url", "bb_url")} | {"full_text": bool(p["body"])}
+        [{k: p[k] for k in ("slug", "kind", "publication", "title", "date", "original_url", "bb_url", "featured")} | {"full_text": bool(p["body"])}
          for p in posts], indent=1))
 
     n = sum(p["kind"] == "native" for p in posts)
     print(f"built {len(posts)} posts ({n} native, {len(posts) - n} crossposts), {len(projects)} projects → {DIST}")
+    print(f"  featured: {sum(p['featured'] for p in posts)}")
     for p in posts:
         flag = "full text" if p["body"] else ("PAYWALLED: excerpt only" if p["paywalled"] else "excerpt only")
         print(f"  {p['date']}  {p['kind']:9}  {p['publication'][:14]:14}  {flag:24} {p['title']}")

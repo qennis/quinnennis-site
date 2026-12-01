@@ -125,3 +125,21 @@ button, .btn { font: 600 .85rem/1 var(--sans); padding: .7rem 1rem; border: 1px 
 .prose h1 { font-family: var(--head); font-size: 1.75rem; line-height: 1.2; margin: 2.2em 0 .6em; }
 .prose .tweet img { max-height: 24rem; width: auto; display: block; }
 .origin .actions { display: block; }
+
+/* featured marker */
+.star { color: var(--accent); font-size: .85em; margin-right: .1em; }
+
+/* Sand to Server preview opening the home page */
+.hero-project { margin: 2rem 0 0; background: #0d0b16; border-radius: 8px; overflow: hidden; display: grid; }
+.hero-project .shot img { display: block; width: 100%; aspect-ratio: 16/8; object-fit: cover; object-position: center 35%; transition: opacity .2s; }
+.hero-project .shot:hover img { opacity: .9; }
+.hero-project .cap { padding: 1.4rem 1.75rem 1.6rem; color: #ece6dc; }
+.hero-project .kicker { font: 600 .72rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: #9fb7c9; margin: 0 0 .4rem; }
+.hero-project h2 { font: 600 1.9rem/1.15 var(--head); margin: 0 0 .5rem; }
+.hero-project h2 a { text-decoration: none; color: inherit; }
+.hero-project p { margin: 0 0 1rem; max-width: 40rem; }
+.hero-project .btn { background: #ece6dc; border-color: #ece6dc; color: #1d1a2b; }
+.hero-project .btn:hover { color: #1d1a2b; }
+.hero-project .more { margin-left: 1rem; font: .85rem var(--sans); color: #ece6dc; }
+.hero-project + .intro { padding-top: 2.5rem; }
+.about .links { list-style: none; padding: 0; display: flex; gap: 1.5rem; font: .95rem var(--sans); }
