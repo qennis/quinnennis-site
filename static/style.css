@@ -124,3 +124,4 @@ button, .btn { font: 600 .85rem/1 var(--sans); padding: .7rem 1rem; border: 1px 
 .prose .tweet, .subscribe input { background: var(--card); }
 .prose h1 { font-family: var(--head); font-size: 1.75rem; line-height: 1.2; margin: 2.2em 0 .6em; }
 .prose .tweet img { max-height: 24rem; width: auto; display: block; }
+.origin .actions { display: block; }

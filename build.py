@@ -382,12 +382,12 @@ def render_post(post):
     cover = f'<figure class="hero"><img src="{E(img(post["cover"], 1456))}" alt=""></figure>' if post["cover"] else ""
     if native:
         origin = f"""<aside class="origin">Originally published on <a href="{E(post['bb_url'])}">{E(CONFIG['substack_name'])}</a>.
-  <a class="btn" href="{E(post['bb_url'])}#comments">Comment on Substack</a>
-  <a class="btn ghost" href="{SUBSTACK}/subscribe">Subscribe</a></aside>"""
+  <span class="actions"><a class="btn" href="{E(post['bb_url'])}#comments">Comment on Substack</a>
+  <a class="btn ghost" href="{SUBSTACK}/subscribe">Subscribe</a></span></aside>"""
     else:
         origin = f"""<aside class="origin">First published on <strong>{E(post['publication'])}</strong> and crossposted to {E(CONFIG['substack_name'])}.
-  <a class="btn" href="{E(post['original_url'])}">Read on {E(post['publication'])}</a>
-  <a class="btn ghost" href="{E(post['bb_url'])}">Comment on Substack</a></aside>"""
+  <span class="actions"><a class="btn" href="{E(post['original_url'])}">Read on {E(post['publication'])}</a>
+  <a class="btn ghost" href="{E(post['bb_url'])}">Comment on Substack</a></span></aside>"""
     if post["body"]:
         content = f'<div class="prose">{post["body"]}</div>'
     else:
